@@ -81,11 +81,11 @@
     <div class="no-print w-full max-w-7xl flex justify-between items-center mb-6 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
         <div>
             <h1 class="text-xl font-bold text-gray-700">Meal Planner Dashboard</h1>
-            <p class="text-sm text-gray-500">Klikk på tekst for å endre. Det lagres automatisk!</p>
+            <p class="text-sm text-gray-500">Click on text to edit. It saves automatically!</p>
         </div>
         <div class="flex gap-3 items-center">
             <div class="flex items-center gap-2 border-r border-gray-300 pr-4 mr-1">
-                <label for="mealCount" class="text-sm font-semibold text-gray-700">Måltider per dag:</label>
+                <label for="mealCount" class="text-sm font-semibold text-gray-700">Meals per day:</label>
                 <select id="mealCount" onchange="updateMealCount(this.value)" class="border border-gray-300 rounded p-1 text-sm bg-gray-50 cursor-pointer">
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -99,14 +99,14 @@
                 <label class="relative inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="showTimesToggle" class="sr-only peer" onchange="toggleMealTimes()">
                     <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
-                    <span class="ml-2 text-sm font-semibold text-gray-700">Vis klokkeslett</span>
+                    <span class="ml-2 text-sm font-semibold text-gray-700">Show times</span>
                 </label>
             </div>
             <button onclick="promptAutoFill()" class="px-4 py-2 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-md font-semibold transition-colors border border-indigo-200 flex items-center gap-2">
                 🪄 Smart Auto-Fill
             </button>
             <button onclick="clearPlan()" class="px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-md font-semibold transition-colors border border-red-200">
-                Slett alt
+                Clear all
             </button>
         </div>
     </div>
@@ -117,13 +117,13 @@
             <div>
                 <h1 class="text-3xl font-bold uppercase tracking-wider mb-2">Weekly Meal Plan</h1>
                 <div class="flex items-center text-lg">
-                    <span class="font-semibold mr-2">Uke:</span>
-                    <span contenteditable="true" id="week-date" data-placeholder="f.eks. 12. okt - 18. okt" class="border-b border-dashed border-gray-400 min-w-[150px] inline-block"></span>
+                    <span class="font-semibold mr-2">Week:</span>
+                    <span contenteditable="true" id="week-date" data-placeholder="e.g. Oct 12 - Oct 18" class="border-b border-dashed border-gray-400 min-w-[150px] inline-block"></span>
                 </div>
             </div>
             
             <div class="mt-4 md:mt-0 text-center bg-gray-50 print-no-bg p-3 rounded-lg border border-gray-200 print:border-gray-800 inline-block min-w-[250px]">
-                <div class="font-bold text-gray-500 uppercase text-xs tracking-widest mb-1">Spisevindu</div>
+                <div class="font-bold text-gray-500 uppercase text-xs tracking-widest mb-1">Eating Window</div>
                 <div class="text-xl font-bold flex items-center justify-center gap-2">
                     <span contenteditable="true" id="window-start" data-placeholder="10:00" class="min-w-[50px] text-center focus:outline-none"></span>
                     <span>&mdash;</span>
@@ -141,10 +141,10 @@
     <!-- Bottom Action Buttons -->
     <div class="no-print w-full max-w-7xl flex justify-center items-center gap-6 mt-8 mb-12">
         <button onclick="showPreviewModal()" class="px-8 py-3 bg-gray-800 text-white hover:bg-gray-900 rounded-lg font-bold shadow-md transition-colors tracking-wider">
-            FORHÅNDSVIS PLAN
+            PREVIEW PLAN
         </button>
         <button onclick="downloadPDF()" class="px-8 py-3 bg-blue-600 text-white hover:bg-blue-700 rounded-lg font-bold shadow-md transition-colors tracking-wider flex items-center gap-2">
-            LAGRE SOM PDF
+            SAVE AS PDF
         </button>
     </div>
 
@@ -152,7 +152,7 @@
     <div id="preview-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[100] no-print p-4 md:p-8 backdrop-blur-sm">
         <div class="bg-white rounded-xl w-full max-w-6xl h-[90vh] flex flex-col shadow-2xl overflow-hidden relative">
             <div class="flex justify-between items-center p-4 border-b border-gray-200 bg-gray-50">
-                <h3 class="text-lg font-bold text-gray-800">A4 Forhåndsvisning</h3>
+                <h3 class="text-lg font-bold text-gray-800">A4 Preview</h3>
                 <button onclick="closePreviewModal()" class="text-gray-400 hover:text-red-500">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
@@ -160,29 +160,29 @@
             <div class="flex-grow relative bg-[#525659] flex items-center justify-center p-4">
                 <div id="preview-loading" class="absolute flex flex-col items-center gap-4 bg-white/90 p-6 rounded-xl">
                     <svg class="animate-spin h-10 w-10 text-blue-600" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                    <span class="text-gray-800 font-bold">Genererer forhåndsvisning...</span>
+                    <span class="text-gray-800 font-bold">Generating preview...</span>
                 </div>
                 <iframe id="preview-iframe" type="application/pdf" class="w-full h-full hidden border-none"></iframe>
             </div>
             <div class="p-4 border-t border-gray-200 bg-gray-50 flex justify-end gap-3">
-                <button onclick="closePreviewModal()" class="px-6 py-2 bg-white border border-gray-300 rounded-lg text-sm font-semibold">Lukk</button>
-                <button onclick="downloadPDF(); closePreviewModal();" class="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold shadow-md">Last ned PDF</button>
+                <button onclick="closePreviewModal()" class="px-6 py-2 bg-white border border-gray-300 rounded-lg text-sm font-semibold">Close</button>
+                <button onclick="downloadPDF(); closePreviewModal();" class="px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-bold shadow-md">Download PDF</button>
             </div>
         </div>
     </div>
 
     <div id="day-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 no-print">
         <div class="bg-white rounded-lg p-6 w-80 shadow-xl">
-            <h3 id="modal-title" class="text-lg font-bold mb-4 capitalize text-gray-800">Innstilinger for dagen</h3>
+            <h3 id="modal-title" class="text-lg font-bold mb-4 capitalize text-gray-800">Day Settings</h3>
             <div class="mb-5">
-                <label for="modal-meal-count" class="block text-sm font-semibold text-gray-700 mb-2">Antall måltider:</label>
+                <label for="modal-meal-count" class="block text-sm font-semibold text-gray-700 mb-2">Number of meals:</label>
                 <select id="modal-meal-count" class="w-full border border-gray-300 rounded p-2 text-sm bg-gray-50">
                     <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
                 </select>
             </div>
             <div class="flex justify-end gap-3">
-                <button onclick="closeDayModal()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-semibold">Avbryt</button>
-                <button onclick="saveDayModal()" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-semibold shadow-sm">Lagre</button>
+                <button onclick="closeDayModal()" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-semibold">Cancel</button>
+                <button onclick="saveDayModal()" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-semibold shadow-sm">Save</button>
             </div>
         </div>
     </div>
@@ -190,52 +190,52 @@
     <!-- Smart Auto-Fill Modal -->
     <div id="autofill-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[70] no-print p-4">
         <div class="bg-white rounded-xl p-6 w-full max-w-md shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto">
-            <h3 class="text-xl font-bold mb-4 text-indigo-800 flex items-center gap-2 border-b border-gray-200 pb-3">🪄 Smart Auto-Fill Uke</h3>
+            <h3 class="text-xl font-bold mb-4 text-indigo-800 flex items-center gap-2 border-b border-gray-200 pb-3">🪄 Smart Auto-Fill Week</h3>
             
             <div class="mb-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <h4 class="font-bold text-gray-800 mb-2">Frokost (Måltid 1)</h4>
+                <h4 class="font-bold text-gray-800 mb-2">Breakfast (Meal 1)</h4>
                 <div class="flex flex-col gap-2 text-sm">
                     <select id="autofill-frokost-bread" class="border rounded p-1.5"></select>
                     <div class="flex items-center justify-between">
-                        <span>Skiver per dag:</span>
+                        <span>Slices per day:</span>
                         <input type="number" id="autofill-frokost-slices" value="2" min="1" class="border rounded p-1 w-16 text-center">
                     </div>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="autofill-frokost-butter" checked> <span>Smør på skivene</span>
+                        <input type="checkbox" id="autofill-frokost-butter" checked> <span>Butter on slices</span>
                     </label>
                     <select id="autofill-frokost-drink" class="border rounded p-1.5"></select>
                     <label class="flex items-center gap-2 cursor-pointer mt-1 text-indigo-700 font-bold">
-                        <input type="checkbox" id="autofill-frokost-varied" checked> <span>Varier dag for dag (Smart)</span>
+                        <input type="checkbox" id="autofill-frokost-varied" checked> <span>Vary day by day (Smart)</span>
                     </label>
                 </div>
             </div>
 
             <div class="mb-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <h4 class="font-bold text-gray-800 mb-2">Lunsj (Måltid 2)</h4>
+                <h4 class="font-bold text-gray-800 mb-2">Lunch (Meal 2)</h4>
                 <div class="flex flex-col gap-2 text-sm">
                     <select id="autofill-lunsj-bread" class="border rounded p-1.5"></select>
                     <div class="flex items-center justify-between">
-                        <span>Skiver per dag:</span>
+                        <span>Slices per day:</span>
                         <input type="number" id="autofill-lunsj-slices" value="1" min="1" class="border rounded p-1 w-16 text-center">
                     </div>
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="autofill-lunsj-butter" checked> <span>Smør på skivene</span>
+                        <input type="checkbox" id="autofill-lunsj-butter" checked> <span>Butter on slices</span>
                     </label>
                     <select id="autofill-lunsj-drink" class="border rounded p-1.5"></select>
                     <label class="flex items-center gap-2 cursor-pointer mt-1 text-indigo-700 font-bold">
-                        <input type="checkbox" id="autofill-lunsj-varied" checked> <span>Varier dag for dag (Smart)</span>
+                        <input type="checkbox" id="autofill-lunsj-varied" checked> <span>Vary day by day (Smart)</span>
                     </label>
                 </div>
             </div>
 
             <div class="mb-5 bg-gray-50 p-4 rounded-lg border border-gray-200">
-                <h4 class="font-bold text-gray-800 mb-1 font-bold">Middag (Måltid 3)</h4>
-                <p class="text-xs text-gray-600">Smart-generering av logiske middager.</p>
+                <h4 class="font-bold text-gray-800 mb-1 font-bold">Dinner (Meal 3)</h4>
+                <p class="text-xs text-gray-600">Smart generation of logical dinners.</p>
             </div>
 
             <div class="flex justify-end gap-3 mt-auto">
-                <button onclick="closeAutoFillModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
-                <button onclick="executeAutoFill()" class="px-6 py-2 bg-indigo-600 text-white rounded-md text-sm font-bold shadow-md">Generer</button>
+                <button onclick="closeAutoFillModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
+                <button onclick="executeAutoFill()" class="px-6 py-2 bg-indigo-600 text-white rounded-md text-sm font-bold shadow-md">Generate</button>
             </div>
         </div>
     </div>
@@ -244,20 +244,20 @@
     <div id="meal-builder-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-[60] no-print p-4">
         <div class="bg-white rounded-xl p-6 w-full max-w-4xl shadow-2xl flex flex-col max-h-[90vh]">
             <div class="flex items-center mb-4 border-b pb-3">
-                <span id="meal-modal-day-prefix" class="text-xl font-bold text-gray-800 mr-2">Design dag - </span>
-                <span contenteditable="true" id="meal-modal-name-input" class="text-xl font-bold text-blue-600 border-b-2 border-dashed border-gray-300 px-1">Måltid</span>
+                <span id="meal-modal-day-prefix" class="text-xl font-bold text-gray-800 mr-2">Design day - </span>
+                <span contenteditable="true" id="meal-modal-name-input" class="text-xl font-bold text-blue-600 border-b-2 border-dashed border-gray-300 px-1">Meal</span>
             </div>
             <div id="ingredients-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 flex-grow overflow-y-auto mb-4 p-1"></div>
             <div class="mb-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                <h4 class="text-xs font-bold text-gray-700 uppercase mb-2">Favoritter:</h4>
+                <h4 class="text-xs font-bold text-gray-700 uppercase mb-2">Favorites:</h4>
                 <div id="favorites-container" class="flex flex-wrap gap-2"></div>
             </div>
             <textarea id="meal-preview-text" class="w-full border rounded p-3 text-sm bg-gray-50 min-h-[100px] shadow-inner"></textarea>
             <div class="flex justify-between items-center mt-4 pt-4 border-t">
-                <button onclick="openFavoriteModal()" class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-md text-sm font-bold">⭐ Lagre favoritt</button>
+                <button onclick="openFavoriteModal()" class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-md text-sm font-bold">⭐ Save favorite</button>
                 <div class="flex gap-3">
-                    <button onclick="closeMealBuilder()" class="px-6 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
-                    <button onclick="saveMealBuilder()" class="px-6 py-2 bg-blue-600 text-white rounded-md text-sm font-bold shadow-md">Lagre måltid</button>
+                    <button onclick="closeMealBuilder()" class="px-6 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
+                    <button onclick="saveMealBuilder()" class="px-6 py-2 bg-blue-600 text-white rounded-md text-sm font-bold shadow-md">Save meal</button>
                 </div>
             </div>
         </div>
@@ -266,10 +266,10 @@
     <!-- Helper Modals -->
     <div id="slice-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[70] no-print">
         <div class="bg-white rounded-xl p-6 w-80 shadow-2xl">
-            <h3 id="slice-modal-title" class="text-lg font-bold mb-4">Hvor mange?</h3>
+            <h3 id="slice-modal-title" class="text-lg font-bold mb-4">How many?</h3>
             <input type="number" id="slice-input" value="1" min="1" class="w-full border rounded p-3 text-lg text-center font-bold mb-5">
             <div class="flex justify-end gap-3">
-                <button onclick="closeSliceModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
+                <button onclick="closeSliceModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
                 <button onclick="confirmSliceModal()" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-bold">OK</button>
             </div>
         </div>
@@ -277,33 +277,33 @@
 
     <div id="custom-item-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[70] no-print">
         <div class="bg-white rounded-xl p-6 w-80 shadow-2xl">
-            <h3 id="custom-item-title" class="text-lg font-bold mb-4">Legg til</h3>
-            <input type="text" id="custom-item-input" placeholder="Navn..." class="w-full border rounded p-3 text-lg text-center mb-5">
+            <h3 id="custom-item-title" class="text-lg font-bold mb-4">Add</h3>
+            <input type="text" id="custom-item-input" placeholder="Name..." class="w-full border rounded p-3 text-lg text-center mb-5">
             <div class="flex justify-end gap-3">
-                <button onclick="closeCustomModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
-                <button onclick="confirmCustomModal()" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-bold">Legg til</button>
+                <button onclick="closeCustomModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
+                <button onclick="confirmCustomModal()" class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-bold">Add</button>
             </div>
         </div>
     </div>
 
     <div id="confirm-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[70] no-print">
         <div class="bg-white rounded-xl p-6 w-80 shadow-2xl">
-            <h3 class="text-lg font-bold mb-2">Er du sikker?</h3>
-            <p class="text-sm text-gray-600 mb-5">Dette vil slette hele planen.</p>
+            <h3 class="text-lg font-bold mb-2">Are you sure?</h3>
+            <p class="text-sm text-gray-600 mb-5">This will delete the entire plan.</p>
             <div class="flex justify-end gap-3">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
-                <button onclick="executeClearPlan()" class="px-4 py-2 bg-red-600 text-white rounded-md text-sm font-bold">Slett alt</button>
+                <button onclick="closeConfirmModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
+                <button onclick="executeClearPlan()" class="px-4 py-2 bg-red-600 text-white rounded-md text-sm font-bold">Delete all</button>
             </div>
         </div>
     </div>
 
     <div id="favorite-name-modal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-[80] no-print">
         <div class="bg-white rounded-xl p-6 w-80 shadow-2xl">
-            <h3 class="text-lg font-bold mb-4">Navn på favoritt</h3>
-            <input type="text" id="favorite-name-input" placeholder="f.eks. Lørdagsfrokost" class="w-full border rounded p-3 text-center mb-5">
+            <h3 class="text-lg font-bold mb-4">Favorite name</h3>
+            <input type="text" id="favorite-name-input" placeholder="e.g. Saturday breakfast" class="w-full border rounded p-3 text-center mb-5">
             <div class="flex justify-end gap-3">
-                <button onclick="closeFavoriteModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Avbryt</button>
-                <button onclick="confirmFavoriteModal()" class="px-4 py-2 bg-yellow-400 rounded-md text-sm font-bold">Lagre</button>
+                <button onclick="closeFavoriteModal()" class="px-4 py-2 bg-gray-100 rounded-md text-sm font-bold">Cancel</button>
+                <button onclick="confirmFavoriteModal()" class="px-4 py-2 bg-yellow-400 rounded-md text-sm font-bold">Save</button>
             </div>
         </div>
     </div>
@@ -363,7 +363,7 @@
                 `;
                 for(let i = 1; i <= mealCount; i++) {
                     const color = colors[(i-1) % colors.length];
-                    const mealName = localStorage.getItem(`${STORAGE_PREFIX}${dayId}-meal${i}-name`) || `Måltid ${i}`;
+                    const mealName = localStorage.getItem(`${STORAGE_PREFIX}${dayId}-meal${i}-name`) || `Meal ${i}`;
                     html += `
                         <div class="${color} p-2 flex-grow flex flex-col min-h-[6rem]">
                             <div class="flex justify-between items-center mb-1">
@@ -373,14 +373,14 @@
                                 </div>
                                 <span contenteditable="true" id="${dayId}-meal${i}-time" class="meal-time-input text-[10px] font-bold text-blue-600 bg-white/60 px-1 rounded"></span>
                             </div>
-                            <div contenteditable="true" id="${dayId}-meal${i}" data-placeholder="Legg til mat..." class="flex-grow text-xs whitespace-pre-wrap leading-tight"></div>
+                            <div contenteditable="true" id="${dayId}-meal${i}" data-placeholder="Add food..." class="flex-grow text-xs whitespace-pre-wrap leading-tight"></div>
                         </div>
                     `;
                 }
                 html += `</div><div class="p-2 border-t border-gray-200 bg-white flex flex-col items-center gap-1">
-                    <span class="text-[9px] font-bold text-gray-400 uppercase">Fulgte planen?</span>
-                    <div class="flex gap-4"><div class="flex items-center gap-1"><div class="w-3 h-3 border border-gray-300 rounded-sm"></div><span class="text-[9px] font-bold text-gray-400">Ja</span></div>
-                    <div class="flex items-center gap-1"><div class="w-3 h-3 border border-gray-300 rounded-sm"></div><span class="text-[9px] font-bold text-gray-400">Nei</span></div></div>
+                    <span class="text-[9px] font-bold text-gray-400 uppercase">Followed plan?</span>
+                    <div class="flex gap-4"><div class="flex items-center gap-1"><div class="w-3 h-3 border border-gray-300 rounded-sm"></div><span class="text-[9px] font-bold text-gray-400">Yes</span></div>
+                    <div class="flex items-center gap-1"><div class="w-3 h-3 border border-gray-300 rounded-sm"></div><span class="text-[9px] font-bold text-gray-400">No</span></div></div>
                 </div></div>`;
             });
             grid.innerHTML = html;
@@ -394,7 +394,7 @@
         function openMealBuilder(dayId, mealNum) {
             currentBuildDay = dayId; currentBuildMeal = mealNum;
             document.getElementById('meal-modal-day-prefix').innerText = `Design ${dayId.charAt(0).toUpperCase()+dayId.slice(1)} - `;
-            document.getElementById('meal-modal-name-input').innerText = localStorage.getItem(STORAGE_PREFIX + `${dayId}-meal${mealNum}-name`) || `Måltid ${mealNum}`;
+            document.getElementById('meal-modal-name-input').innerText = localStorage.getItem(STORAGE_PREFIX + `${dayId}-meal${mealNum}-name`) || `Meal ${mealNum}`;
             document.getElementById('meal-preview-text').value = document.getElementById(`${dayId}-meal${mealNum}`).innerText;
             renderIngredients(); renderFavorites();
             document.getElementById('meal-builder-modal').classList.replace('hidden', 'flex');
@@ -405,16 +405,16 @@
             for (const [cat, items] of Object.entries(foodDatabase)) {
                 h += `<div class="bg-white border p-2 rounded shadow-sm"><h4 class="font-bold text-[10px] uppercase text-gray-400 mb-1 border-b">${cat}</h4><div class="flex flex-wrap gap-1">
                 ${items.map(i => `<button onclick="addIngredient('${i}', '${cat}')" class="px-1.5 py-0.5 bg-blue-50 border border-blue-100 rounded text-[10px] text-blue-800 hover:bg-blue-500 hover:text-white transition-colors">+ ${i}</button>`).join('')}
-                <button onclick="openCustomModal('${cat}')" class="px-1.5 py-0.5 bg-gray-50 border rounded text-[10px] text-gray-500 hover:bg-gray-200">+ Annet</button></div></div>`;
+                <button onclick="openCustomModal('${cat}')" class="px-1.5 py-0.5 bg-gray-50 border rounded text-[10px] text-gray-500 hover:bg-gray-200">+ Other</button></div></div>`;
             }
             document.getElementById('ingredients-container').innerHTML = h;
         }
 
         let pendingIngredient, pendingUnit, pendingCustomCategory;
         function addIngredient(i, c) {
-            if (c === 'Brødtyper') { pendingIngredient = i; pendingUnit = 'skiver'; showPromptModal(`Hvor mange skiver med ${i}?`, 2); }
-            else if (c === 'Drikke') { pendingIngredient = i; pendingUnit = 'glass'; showPromptModal(`Hvor mange glass med ${i}?`, 1); }
-            else if (c === 'Frukt') { pendingIngredient = i; pendingUnit = 'stk'; showPromptModal(`Hvor mange ${i}?`, 1); }
+            if (c === 'Brødtyper') { pendingIngredient = i; pendingUnit = 'slices'; showPromptModal(`How many slices of ${i}?`, 2); }
+            else if (c === 'Drikke') { pendingIngredient = i; pendingUnit = 'glass'; showPromptModal(`How many glasses of ${i}?`, 1); }
+            else if (c === 'Frukt') { pendingIngredient = i; pendingUnit = 'pcs'; showPromptModal(`How many ${i}?`, 1); }
             else insertText(i);
         }
         function showPromptModal(t, v) { document.getElementById('slice-modal-title').innerText = t; document.getElementById('slice-input').value = v; document.getElementById('slice-modal').classList.replace('hidden', 'flex'); }
@@ -424,7 +424,7 @@
 
         function saveMealBuilder() {
             const t = document.getElementById('meal-preview-text').value;
-            const n = document.getElementById('meal-modal-name-input').innerText.trim() || `Måltid ${currentBuildMeal}`;
+            const n = document.getElementById('meal-modal-name-input').innerText.trim() || `Meal ${currentBuildMeal}`;
             const targetId = `${currentBuildDay}-meal${currentBuildMeal}`;
             document.getElementById(targetId).innerText = t;
             localStorage.setItem(STORAGE_PREFIX + targetId, t);
@@ -436,7 +436,7 @@
 
         function promptAutoFill() {
             const populate = (id, list) => {
-                document.getElementById(id).innerHTML = '<option value="Ingen">Ingen valgt</option>' + list.map(i => `<option value="${i}">${i}</option>`).join('');
+                document.getElementById(id).innerHTML = '<option value="Ingen">None selected</option>' + list.map(i => `<option value="${i}">${i}</option>`).join('');
             };
             populate('autofill-frokost-bread', foodDatabase["Brødtyper"]);
             populate('autofill-lunsj-bread', foodDatabase["Brødtyper"]);
@@ -461,42 +461,42 @@
             const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
             
             days.forEach(d => {
-                // FROKOST LOGIKK
+                // BREAKFAST LOGIC
                 let fText = [];
-                let fType = fVar ? Math.random() : 1; // 0-1 rull hvis variert
+                let fType = fVar ? Math.random() : 1; // 0-1 roll if varied
 
                 if (fVar && fType < 0.2) {
-                    // Kun frukt til frokost (20% sjanse)
-                    fText.push(`- ${getRandom(foodDatabase["Frukt"])} (2 stk)`);
+                    // Only fruit for breakfast (20% chance)
+                    fText.push(`- ${getRandom(foodDatabase["Frukt"])} (2 pcs)`);
                 } else {
-                    // Vanlig frokost
+                    // Regular breakfast
                     if(fBr !== "Ingen") for(let i=0; i < (fVar ? Math.ceil(Math.random()*fSl) : fSl); i++) 
-                        fText.push(`- ${fBr} (1 skive) m/ ${fBu?"smør og ":""}${getRandom(foodDatabase["Pålegg"])}`);
+                        fText.push(`- ${fBr} (1 slice) w/ ${fBu?"butter and ":""}${getRandom(foodDatabase["Pålegg"])}`);
                     if(fDr !== "Ingen") fText.push(`- ${fDr} (1 glass)`);
                 }
-                updateMeal(d, 1, "Frokost", fText.join('\n'));
+                updateMeal(d, 1, "Breakfast", fText.join('\n'));
 
-                // LUNSJ LOGIKK (Smart Variert)
+                // LUNCH LOGIC (Smart Varied)
                 let lText = [];
                 let lType = lVar ? Math.random() : 1;
 
                 if (lVar && lType < 0.25) {
-                    // Bare frukt-lunsj
-                    lText.push(`- ${getRandom(foodDatabase["Frukt"])} (1-2 stk)`);
+                    // Just fruit lunch
+                    lText.push(`- ${getRandom(foodDatabase["Frukt"])} (1-2 pcs)`);
                 } else if (lVar && lType < 0.6) {
-                    // Bare 1 skive + drikke
-                    if(lBr !== "Ingen") lText.push(`- ${lBr} (1 skive) m/ ${lBu?"smør og ":""}${getRandom(foodDatabase["Pålegg"])}`);
+                    // Just 1 slice + drink
+                    if(lBr !== "Ingen") lText.push(`- ${lBr} (1 slice) w/ ${lBu?"butter and ":""}${getRandom(foodDatabase["Pålegg"])}`);
                     if(lDr !== "Ingen") lText.push(`- ${lDr} (1 glass)`);
                 } else {
-                    // Full lunsj
+                    // Full lunch
                     if(lBr !== "Ingen") for(let i=0; i < (lVar ? Math.ceil(Math.random()*lSl) : lSl); i++) 
-                        lText.push(`- ${lBr} (1 skive) m/ ${lBu?"smør og ":""}${getRandom(foodDatabase["Pålegg"])}`);
-                    lText.push(`- ${getRandom(foodDatabase["Frukt"])} (1 stk)`);
+                        lText.push(`- ${lBr} (1 slice) w/ ${lBu?"butter and ":""}${getRandom(foodDatabase["Pålegg"])}`);
+                    lText.push(`- ${getRandom(foodDatabase["Frukt"])} (1 pcs)`);
                     if(lDr !== "Ingen") lText.push(`- ${lDr} (1 glass)`);
                 }
-                updateMeal(d, 2, "Lunsj", lText.join('\n'));
+                updateMeal(d, 2, "Lunch", lText.join('\n'));
 
-                // MIDDAG LOGIKK
+                // DINNER LOGIC
                 const prot = getRandom(foodDatabase["Proteiner"]);
                 const dinnerMap = {
                     "Laks": { c: ["Poteter", "Fullkornsris"], v: ["Brokkoli", "Agurk"], s: ["Pesto", "Soyasaus"] },
@@ -509,7 +509,7 @@
                 let m3 = dinnerMap[prot] || { c: [getRandom(foodDatabase["Karbohydrater"])], v: [getRandom(foodDatabase["Grønnsaker"])], s: [] };
                 let dStr = `- ${prot}\n- ${getRandom(m3.c)}\n- ${getRandom(m3.v)}`;
                 if(m3.s.length > 0 && Math.random() > 0.3) dStr += `\n- ${getRandom(m3.s)}`;
-                updateMeal(d, 3, "Middag", dStr);
+                updateMeal(d, 3, "Dinner", dStr);
             });
             document.getElementById('autofill-modal').classList.replace('flex', 'hidden');
         }
